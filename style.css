@@ -1,0 +1,313 @@
+ body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding-bottom: 120px;
+}
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        h1 { text-align: center; color: #1DB954; font-size: 2.5rem; }
+
+
+.item-musica {
+    display: flex;
+    flex-direction: row; /* Garante que os itens fiquem um na frente do outro */
+    align-items: center; /* Alinha tudo pelo meio (capa e textos) */
+    gap: 12px;           /* Espaço entre a capa e o começo do texto */
+    padding: 8px;
+}
+.mini-capa {
+width: 40px;
+    height: 40px;
+    flex-shrink: 0;       /* Impede que a imagem amasse */
+}
+
+.item-musica:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+.info-musica {
+    display: flex;
+    align-items: center;
+    flex: 2 1 0%;
+    gap: 12px;
+}
+
+.item-musica .nome-musica {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 400;
+}
+.nome-musica {
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+
+.duracao {
+    width: 50px; /* Espaço fixo no final da linha */
+    text-align: right;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+
+.album-musica {
+    color: rgb(179, 179, 179);
+    font-size: 12px;
+    text-align: left;
+    text-overflow: ellipsis;
+    flex: 1 1 0%;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.textos {
+    display: flex;
+    flex-direction: column;
+}
+
+.textos span {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* O nome do artista */
+.textos small {
+    color: rgb(179, 179, 179);
+    font-size: 12px;
+}
+.tempo {
+    flex: 0; /* O tempo ocupa apenas o espaço dele */
+    min-width: 45px;
+    text-align: right;
+    color: #b3b3b3;
+    font-size: 13px;
+}
+
+        /* Barra do Player no Rodapé */
+.footer-player {
+    position: fixed;     /* Fixa a barra na tela */
+    bottom: 0;           /* Cola na parte de baixo */
+    left: 0;             /* Alinha totalmente à esquerda */
+    width: 100%;         /* Faz ocupar toda a largura da tela */
+    height: 90px;
+    background-color: #121212;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box; /* Importante para o padding não criar barra de rolagem */
+    z-index: 1000;       /* Garante que fique por cima de tudo */
+}
+.musica-atual-footer {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Aumente esse valor para afastar mais o texto da capa */
+    width: 30%;
+    min-width: 200px;
+}
+.controles-centralizados {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.progresso-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+.opcoes-footer {
+    width: 30%;
+    min-width: 150px;
+    display: flex;
+    justify-content: flex-end; /* Alinha o volume no canto direito */
+    align-items: center;
+}
+
+#capa-atual {
+    width: 60px;       /* Garante que ela tenha um tamanho visível */
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover; /* Não deixa a imagem distorcer */
+    display: none;    
+}
+
+        .controles-container {
+            display: flex;
+            flex-direction: column;
+            width: 60%;
+        }
+
+#nome-atual {
+    font-size: 14px;      /* Tamanho menor para não ocupar tanto espaço */
+    font-weight: bold;    /* Deixa o nome da música em negrito */
+    color: #1DB954;       /* Cor branca */
+    margin-bottom: 2px;   /* Espaço pequeno para o nome do artista embaixo */
+}
+#fundo-dinamico {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+            /* A mágica está aqui: 2 segundos de transição suave */
+            transition: background 2s ease-in-out; 
+            filter: blur(100px); /* Aumentei um pouco o blur para ficar mais "nuvem" */
+            background-color: #000; /* Garante que comece no preto */
+        }
+        audio { width: 100%; filter: invert(100%) hue-rotate(90deg) brightness(1.5); }
+
+    
+
+        /* 2. Cria uma camada de fundo fixo e preto para o site */
+        body {
+            background-color: #000; /* Preto absoluto no fundo */
+            margin: 0;
+            padding-bottom: 120px;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative; /* Importante para o fundo dinâmico */
+        }
+
+        /* Mantém o contêiner principal centralizado e com fundo transparente */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            position: relative; /* Fica por cima do fundo */
+            background: rgba(0, 0, 0, 0.4); /* Leve fundo preto atrás da lista */
+            border-radius: 10px;
+        }
+.controles-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.barra-progresso {
+    flex-grow: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+#progresso-preenchido {
+    width: 0%;
+    height: 100%;
+    background: #fff; /* Linha branca minimalista */
+    transition: width 0.1s linear;
+}
+
+#tempo-atual, #tempo-total {
+    font-size: 12px;
+    color: #b3b3b3;
+    min-width: 35px;
+}
+.botao-controle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: transform 0.2s;
+}
+
+.botao-controle:hover {
+    transform: scale(1.2);
+}
+/* Quando você passa o mouse, a barra de fundo fica mais clara */
+.barra-progresso:hover {
+    height: 8px; /* Ela cresce um pouquinho */
+}
+
+/* Deixa a parte preenchida com um brilho suave */
+#progresso-preenchido {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+.controle-volume {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 15px;
+}
+
+/* Estilização Geral da Barra de Volume (remover estilos padrão) */
+#slider-volume {
+    -webkit-appearance: none;  /* Remove a aparência padrão do WebKit */
+    appearance: none;          /* Remove a aparência padrão geral */
+    width: 100px;              /* Define a largura desejada */
+    height: 4px;                /* Altura da barra (fina como no Spotify) */
+    background: transparent;     /* O container de fundo é transparente */
+    outline: none;             /* Remove o contorno ao focar */
+    cursor: pointer;           /* Cursor de mão ao passar o mouse */
+}
+
+/* Estilização da 'Pista' (a barra horizontal) para WebKit (Chrome, Edge, Safari) */
+#slider-volume::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: #ffffff;       /* BARRA BRANCA */
+    border-radius: 2px;
+    border: none;
+}
+
+/* Estilização da 'Bolinha' (o controle deslizante) para WebKit */
+#slider-volume::-webkit-slider-thumb {
+    -webkit-appearance: none;  /* Necessário para estilizar a bolinha */
+    appearance: none;
+    width: 12px;               /* Largura da bolinha */
+    height: 12px;              /* Altura da bolinha */
+    background: #ffffff;       /* BOLINHA BRANCA */
+    border-radius: 50%;        /* Torna a bolinha redonda */
+    border: none;
+    margin-top: -4px;          /* Centraliza verticalmente na pista ( (12-4)/2 ) */
+}
+
+/* Efeito Hover na bolinha (opcional, igual ao Spotify) */
+#slider-volume::-webkit-slider-thumb:hover {
+    background: #1db954;       /* Muda para verde ao passar o mouse */
+}
+
+#slider-volume:hover {
+    opacity: 1;
+}
+
+#icone-volume {
+    font-size: 14px;
+    color: #b3b3b3;
+}
+/* Estilo da Barra de Busca */
+.search-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+#searchInput {
+    padding: 10px;
+    width: 80%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: #222;
+    color: white;
+}
+
+        /* ...resto do seu CSS... */

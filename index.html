@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="fundo-dinamico"></div>
+    <div class="container">
+        <h1>nevada</h1>
+    <div class="search-container">
+<input type="text" id="searchInput" placeholder="Buscar música ou artista...">
+</div>
+    <div class="lista-musicas">
+    <div class="item-musica" onclick="tocarMusica('glimpse.mp3', 'Glimpse of Us', 0, 'glimpse.jpg', 'joji')">
+        <div class="info-musica">
+            <img src="musicas/glimpse.jpg" class="mini-capa">
+            <div class="textos">
+                <span>Glimpse of us</span>
+                <small>joji</small>
+            </div>
+        </div>
+        <div class="album-musica">Smithereens</div>
+        <div class="tempo">3:53</div>
+    </div>
+
+    <div class="item-musica" onclick="tocarMusica('ferrari.mp3', 'White Ferrari', 1, 'ferrari.jpg', 'frank ocean')">
+        <div class="info-musica">
+            <img src="musicas/ferrari.jpg" class="mini-capa">
+            <div class="textos">
+                <span>White Ferrari</span>
+                <small>Frank Ocean</small>
+            </div>
+        </div>
+        <div class="album-musica">Blond</div>
+        <div class="tempo">4:08</div>
+    </div>
+
+    <div class="item-musica" onclick="tocarMusica('Joji - Like You Do.mp3', 'Like You Do', 2, 'Joji - Like You Do.jpg', 'joji')">
+        <div class="info-musica">
+            <img src="musicas/Joji - Like You Do.jpg" class="mini-capa"> 
+            <div class="textos">   
+                <span>Like You Do</span>
+                <small>Joji</small>
+            </div>
+        </div>
+        <div class="album-musica">Nectar</div>
+        <div class="tempo">4:00</div>
+    </div>
+</div>
+
+<div class="footer-player">
+    <div class="musica-atual-footer">
+        <img id="capa-atual" src="musicas/default.jpg" alt="Capa">
+        <div class="info-texto-footer">
+            <div id="nome-atual">Selecione uma música</div>
+           <small id="artista-atual">artista</small>
+        </div>
+    </div>
+
+    <div class="controles-centralizados">
+        <div class="botoes-repro">
+            <button id="btn-anterior" class="botao-controle">⏮</button>
+            <button id="btn-play-pause" class="botao-controle">▶</button>
+            <button id="btn-proximo" class="botao-controle">⏭</button>
+        </div>
+        <div class="progresso-footer">
+            <span id="tempo-atual">0:00</span>
+            <div class="barra-progresso" id="container-progresso">
+                <div id="progresso-preenchido"></div>
+            </div>
+            <span id="tempo-total">0:00</span>
+        </div>
+    </div>
+
+<div class="opcoes-footer">
+        <span id="icone-volume">🔊</span>
+        <input type="range" id="slider-volume" min="0" max="1" step="0.01" value="1">
+    </div>
+
+    <audio id="player-principal">
+        <source id="audio-source" src="" type="audio/mpeg">
+    </audio>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+<script src="script2.js"></script>
+</body>
